@@ -1,0 +1,63 @@
+body { font-family: 'Lato', sans-serif; }
+h1, h2, h3 { font-family: 'Playfair Display', serif; }
+/* This allows the color to blend with the photo like fabric */
+.blend-overlay { mix-blend-mode: multiply; opacity: 0.6; }
+
+/* Slideshow Background */
+.slideshow-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+.slide-img {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    animation: fadeSlide 15s infinite;
+}
+.slide-img:nth-child(1) { animation-delay: 0s; background-image: url('https://images.unsplash.com/photo-1558769132-cb1f09ef8d81?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80'); }
+.slide-img:nth-child(2) { animation-delay: 5s; background-image: url('https://images.unsplash.com/photo-1509631179647-0177331693ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80'); }
+.slide-img:nth-child(3) { animation-delay: 10s; background-image: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80'); }
+
+@keyframes fadeSlide {
+    0% { opacity: 0; }
+    10% { opacity: 1; }
+    33% { opacity: 1; }
+    43% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+/* Glassmorphic Dress Form Container */
+.glass-dress-form {
+    background: rgba(230, 215, 255, 0.65);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    /* Abstract dress form shape: wider shoulders/hips, tapered waist implied by curves */
+    border-radius: 60px 60px 90px 90px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.15);
+    position: relative;
+    z-index: 10;
+}
+
+/* Scroll Animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px) scale(0.98);
+    transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+    filter: blur(4px); /* Adds a radiant, focusing effect */
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+}
+
+/* Staggered Delays */
+.delay-100 { transition-delay: 0.1s; }
+.delay-200 { transition-delay: 0.2s; }
+.delay-300 { transition-delay: 0.3s; }
